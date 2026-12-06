@@ -46,10 +46,6 @@ try {
     $seedSql = preg_replace('/^\s*USE\s+`?[^`;]+`?\s*;\s*$/mi', '', $seedSql);
     $pdo->exec($seedSql);
 
-    $passwordHash = password_hash('password123', PASSWORD_BCRYPT);
-    $stmt = $pdo->prepare("UPDATE `users` SET `password` = :pass");
-    $stmt->execute([':pass' => $passwordHash]);
-
     echo "[OK] Inisialisasi database cloud selesai!\n";
 } catch (PDOException $e) {
     echo "[ERR] Gagal inisialisasi database: " . $e->getMessage() . "\n";

@@ -65,33 +65,6 @@ $flash = get_flash();
                 <i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Sistem
             </button>
         </form>
-
-        <!-- Quick Demo Role Switcher -->
-        <div class="mt-4 pt-3 border-top">
-            <div class="text-muted fw-semibold text-center mb-2" style="font-size: 0.78rem;">
-                <i class="bi bi-key-fill text-warning me-1"></i>PILIHAN AKUN DEMO CEPAT:
-            </div>
-            <div class="row g-2">
-                <div class="col-4">
-                    <button type="button" class="btn btn-outline-success btn-sm w-100 demo-btn" data-user="admin" data-pass="password123">
-                        <small class="fw-bold d-block">Admin</small>
-                        <span style="font-size: 0.68rem;">Full Akses</span>
-                    </button>
-                </div>
-                <div class="col-4">
-                    <button type="button" class="btn btn-outline-primary btn-sm w-100 demo-btn" data-user="pemilik" data-pass="password123">
-                        <small class="fw-bold d-block">Pemilik</small>
-                        <span style="font-size: 0.68rem;">Monitoring</span>
-                    </button>
-                </div>
-                <div class="col-4">
-                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 demo-btn" data-user="pengrajin" data-pass="password123">
-                        <small class="fw-bold d-block">Pengrajin</small>
-                        <span style="font-size: 0.68rem;">Progres Kerja</span>
-                    </button>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- Footer Card -->
@@ -102,13 +75,5 @@ $flash = get_flash();
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    document.querySelectorAll('.demo-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            document.getElementById('username').value = this.dataset.user;
-            document.getElementById('password').value = this.dataset.pass;
-        });
-    });
-</script>
 </body>
 </html>

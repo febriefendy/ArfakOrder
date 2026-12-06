@@ -22,12 +22,12 @@ INSERT INTO `workers` (`id`, `code`, `name`, `phone`, `address`, `skill_specialt
 (3, 'WRK-003', 'Mbak Nurul Aini', '081234567803', 'Dusun Temor Leke RT 01/RW 02, Desa Klampar', 'Anyaman Mini Souvenir & Pemasangan Kancing', 'aktif'),
 (4, 'WRK-004', 'Ibu Siti Romlah', '081234567804', 'Dusun Klampar Barat RT 01/RW 01, Desa Klampar', 'Anyaman Keranjang Belanja Jumbo & Anyaman Rapat', 'aktif');
 
--- 3. Insert Users (Password: password123)
--- Admin, Pemilik (Owner), dan Pengrajin
+-- 3. Insert Users
+-- Admin (arfakadmin / Arfak@2026!), Pemilik & Pengrajin (password123)
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role`, `worker_id`, `phone`, `is_active`) VALUES
-(1, 'Administrator Arfak', 'admin', 'admin@arfakcraft.com', '$2y$10$3YmGqfG6LwEaHwO56fRzMeA3E4iVwz9Hq9/9gNkm7Q7sYq0ZcK7ve', 'admin', NULL, '085231900111', 1),
-(2, 'Hj. Syarifah (Owner)', 'pemilik', 'pemilik@arfakcraft.com', '$2y$10$3YmGqfG6LwEaHwO56fRzMeA3E4iVwz9Hq9/9gNkm7Q7sYq0ZcK7ve', 'pemilik', NULL, '085231900222', 1),
-(3, 'Ibu Halimah (Pengrajin)', 'pengrajin', 'halimah@arfakcraft.com', '$2y$10$3YmGqfG6LwEaHwO56fRzMeA3E4iVwz9Hq9/9gNkm7Q7sYq0ZcK7ve', 'pengrajin', 1, '081234567801', 1);
+(1, 'Administrator Arfak', 'arfakadmin', 'admin@arfakcraft.com', '$2y$10$JsfFQOQ5ubxbPXW7uzdr7eJhuFEDR34ZacrqSgVOrSDBVVppq/7pm', 'admin', NULL, '085231900111', 1),
+(2, 'Hj. Syarifah (Owner)', 'pemilik', 'pemilik@arfakcraft.com', '$2y$10$y.3aOGjTJqko/cV1ljTaLuYyRgfnKZn/UBXje2kVS5FPOcEnZuh1K', 'pemilik', NULL, '085231900222', 1),
+(3, 'Ibu Halimah (Pengrajin)', 'pengrajin', 'halimah@arfakcraft.com', '$2y$10$y.3aOGjTJqko/cV1ljTaLuYyRgfnKZn/UBXje2kVS5FPOcEnZuh1K', 'pengrajin', 1, '081234567801', 1);
 
 -- 4. Insert Products (Tas Anyaman Tali Jali)
 INSERT INTO `products` (`id`, `category_id`, `code`, `name`, `size`, `description`, `price`, `wage_rate`, `stock_capacity`, `image`) VALUES
