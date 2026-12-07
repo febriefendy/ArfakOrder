@@ -72,7 +72,7 @@ if (!empty($_SERVER['QUERY_STRING'])) {
                         <th style="width: 135px;" class="text-end text-nowrap">Total Biaya</th>
                         <th style="width: 135px;">Pembayaran</th>
                         <th style="width: 155px;" title="Alur Status: Antrean / Belum Mulai &rarr; Siap Dikerjakan &rarr; Sedang Dikerjakan &rarr; Selesai">STATUS <i class="bi bi-info-circle text-muted" style="font-size: 0.72rem;"></i></th>
-                        <th class="text-end text-nowrap" style="width: 85px;">Aksi</th>
+                        <th class="text-end text-nowrap" style="width: 130px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -119,6 +119,17 @@ if (!empty($_SERVER['QUERY_STRING'])) {
                                     <a href="index.php?page=orders_detail&id=<?= $o['id'] ?>&return_url=<?= urlencode($currentReturnUrl) ?>" class="btn btn-sm btn-outline-primary" title="Kelola / Detail Pesanan">
                                         <i class="bi bi-eye me-1"></i>Detail
                                     </a>
+                                    <?php if (hasRole('admin')): ?>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger ms-1 btn-delete-order"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#deleteOrderModal"
+                                                data-id="<?= $o['id'] ?>"
+                                                data-number="<?= htmlspecialchars($o['order_number']) ?>"
+                                                title="Hapus Pesanan">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -150,3 +161,41 @@ if (!empty($_SERVER['QUERY_STRING'])) {
         </div>
     <?php endif; ?>
 </div>
+
+<?php if (hasRole('admin')): ?>
+<!-- Modal Konfirmasi Hapus Pesanan -->
+<div class="modal fade" id="deleteOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form action="index.php?page=orders_delete" method="POST">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" id="delOrderId" value="">
+                <div class="modal-header bg-danger-subtle text-danger">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus Pesanan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">
+                        Apakah Anda yakin ingin menghapus pesanan <strong id="delOrderNumber" class="font-monospace"></strong>?
+                        Data ini beserta data di <strong>Monitoring Produksi</strong> dan <strong>Upah Borongan</strong> (jika ada) akan terhapus permanen.
+                    </p>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash me-1"></i>Ya, Hapus Permanen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.btn-delete-order').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.getElementById('delOrderId').value = this.dataset.id;
+            document.getElementById('delOrderNumber').textContent = this.dataset.number;
+        });
+    });
+});
+</script>
+<?php endif; ?>

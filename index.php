@@ -79,6 +79,7 @@ match ($page) {
     'production_detail' => (new ProductionController())->detail(),
     'production_update_progress' => (new ProductionController())->updateProgress(),
     'production_assign_worker' => (new ProductionController())->assignWorker(),
+    'production_delete' => (new ProductionController())->delete(),
 
     // Workers
     'workers' => (new WorkerController())->index(),

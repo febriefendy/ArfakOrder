@@ -72,7 +72,7 @@ $userRole = auth()['role'];
                         <th style="width: 135px;">Target Selesai</th>
                         <th style="width: 140px;">Progres Anyaman</th>
                         <th style="width: 155px;">Status</th>
-                        <th class="text-end text-nowrap" style="width: 85px;">Aksi</th>
+                        <th class="text-end text-nowrap" style="width: 130px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -140,6 +140,18 @@ if (!empty($_SERVER['QUERY_STRING'])) {
                                     <a href="index.php?page=production_detail&id=<?= $j['id'] ?>&return_url=<?= urlencode($currentReturnUrl) ?>" class="btn btn-sm btn-outline-primary" title="Kelola / Detail Pekerjaan Produksi">
                                         <i class="bi bi-gear-wide me-1"></i>Kelola
                                     </a>
+                                    <?php if ($userRole === 'admin'): ?>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger ms-1 btn-delete-prod"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#deleteProductionModal"
+                                                data-id="<?= $j['id'] ?>"
+                                                data-order="<?= htmlspecialchars($j['order_number']) ?>"
+                                                data-product="<?= htmlspecialchars($j['product_name']) ?>"
+                                                title="Hapus Data Produksi">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -171,3 +183,42 @@ if (!empty($_SERVER['QUERY_STRING'])) {
         </div>
     <?php endif; ?>
 </div>
+
+<?php if ($userRole === 'admin'): ?>
+<!-- Modal Konfirmasi Hapus Data Produksi -->
+<div class="modal fade" id="deleteProductionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form action="index.php?page=production_delete" method="POST">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" id="delProdId" value="">
+                <div class="modal-header bg-danger-subtle text-danger">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus Data Produksi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">
+                        Apakah Anda yakin ingin menghapus pekerjaan produksi <strong id="delProdName"></strong> (Pesanan <strong id="delProdOrder" class="font-monospace"></strong>)?
+                        Data progres produksi, catatan upah borongan, serta pesanan terkait (jika hanya 1 item) akan ikut terhapus permanen.
+                    </p>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash me-1"></i>Ya, Hapus Permanen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.btn-delete-prod').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.getElementById('delProdId').value = this.dataset.id;
+            document.getElementById('delProdName').textContent = this.dataset.product;
+            document.getElementById('delProdOrder').textContent = this.dataset.order;
+        });
+    });
+});
+</script>
+<?php endif; ?>

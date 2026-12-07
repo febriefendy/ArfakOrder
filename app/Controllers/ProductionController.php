@@ -369,4 +369,68 @@ class ProductionController {
         set_flash('success', "Pengrajin penanggung jawab berhasil dialokasikan ke {$workerName}.");
         redirect("index.php?page=production_detail&id={$jobId}&return_url=" . urlencode($safeReturnUrl));
     }
+
+    public function delete(): void {
+        requireRole(['admin']);
+        verify_csrf();
+
+        $jobId = (int)($_POST['id'] ?? 0);
+        $stmt = $this->db->prepare("
+            SELECT pj.*, o.order_number, o.paid_amount
+            FROM `production_jobs` pj
+            JOIN `orders` o ON pj.order_id = o.id
+            WHERE pj.id = :id
+            LIMIT 1
+        ");
+        $stmt->execute([':id' => $jobId]);
+        $job = $stmt->fetch();
+
+        if (!$job) {
+            set_flash('error', 'Data pekerjaan produksi tidak ditemukan.');
+            redirect('index.php?page=production');
+        }
+
+        $orderId = (int)$job['order_id'];
+        $orderItemId = (int)$job['order_item_id'];
+
+        try {
+            $this->db->beginTransaction();
+
+            // 1. Delete production logs & job (and wage data inside production_jobs)
+            $this->db->prepare("DELETE FROM `production_logs` WHERE `production_job_id` = :jid")->execute([':jid' => $jobId]);
+            $this->db->prepare("DELETE FROM `production_jobs` WHERE `id` = :jid")->execute([':jid' => $jobId]);
+
+            // 2. Delete associated order_item
+            $this->db->prepare("DELETE FROM `order_items` WHERE `id` = :oiid")->execute([':oiid' => $orderItemId]);
+
+            // 3. Check if parent order has any remaining items
+            $remStmt = $this->db->prepare("SELECT COUNT(*) FROM `order_items` WHERE `order_id` = :oid");
+            $remStmt->execute([':oid' => $orderId]);
+            $remainingItems = (int)$remStmt->fetchColumn();
+
+            if ($remainingItems === 0) {
+                $this->db->prepare("DELETE FROM `orders` WHERE `id` = :oid")->execute([':oid' => $orderId]);
+                $msg = "Pekerjaan produksi & pesanan {$job['order_number']} beserta data upah borongan berhasil dihapus permanen.";
+            } else {
+                // Recalculate parent order total_amount & payment_status
+                $sumStmt = $this->db->prepare("SELECT COALESCE(SUM(subtotal), 0) FROM `order_items` WHERE `order_id` = :oid");
+                $sumStmt->execute([':oid' => $orderId]);
+                $newTotal = (float)$sumStmt->fetchColumn();
+                $paid = min((float)$job['paid_amount'], $newTotal);
+                $payStatus = ($paid >= $newTotal && $newTotal > 0) ? 'Lunas' : (($paid > 0) ? 'DP' : 'Belum Bayar');
+
+                $this->db->prepare("UPDATE `orders` SET `total_amount` = :tot, `paid_amount` = :paid, `payment_status` = :pst WHERE `id` = :oid")
+                         ->execute([':tot' => $newTotal, ':paid' => $paid, ':pst' => $payStatus, ':oid' => $orderId]);
+                $msg = "Item produksi dari pesanan {$job['order_number']} berhasil dihapus dan total pesanan telah disinkronkan.";
+            }
+
+            $this->db->commit();
+            set_flash('success', $msg);
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            set_flash('error', "Gagal menghapus data produksi: " . $e->getMessage());
+        }
+
+        redirect('index.php?page=production');
+    }
 }

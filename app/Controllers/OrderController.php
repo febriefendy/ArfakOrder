@@ -526,21 +526,21 @@ class OrderController {
             redirect('index.php?page=orders');
         }
 
-        // Prevent deleting order if payments made or production completed pieces exist
-        if ((float)$order['paid_amount'] > 0) {
-            set_flash('error', "Pesanan {$order['order_number']} tidak dapat dihapus karena memiliki riwayat pembayaran masuk (Rp " . number_format($order['paid_amount'], 0, ',', '.') . "). Silakan gunakan status 'Dibatalkan' untuk menjaga validitas pembukuan.");
-            redirect("index.php?page=orders_detail&id={$id}");
+        try {
+            $this->db->beginTransaction();
+
+            $this->db->prepare("DELETE FROM `production_logs` WHERE `order_id` = :id")->execute([':id' => $id]);
+            $this->db->prepare("DELETE FROM `production_jobs` WHERE `order_id` = :id")->execute([':id' => $id]);
+            $this->db->prepare("DELETE FROM `order_items` WHERE `order_id` = :id")->execute([':id' => $id]);
+            $this->db->prepare("DELETE FROM `orders` WHERE `id` = :id")->execute([':id' => $id]);
+
+            $this->db->commit();
+            set_flash('success', "Pesanan {$order['order_number']} beserta data Monitoring Produksi dan Upah Borongan terkait berhasil dihapus permanen.");
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            set_flash('error', "Gagal menghapus pesanan: " . $e->getMessage());
         }
 
-        $completedPcs = (int)$this->db->query("SELECT COALESCE(SUM(quantity_completed), 0) FROM `production_jobs` WHERE order_id = {$id}")->fetchColumn();
-        if ($completedPcs > 0) {
-            set_flash('error', "Pesanan {$order['order_number']} tidak dapat dihapus karena telah memiliki hasil pengerjaan produksi ({$completedPcs} pcs). Gunakan opsi 'Batalkan' agar riwayat kerja pengrajin tetap tercatat.");
-            redirect("index.php?page=orders_detail&id={$id}");
-        }
-
-        $stmt = $this->db->prepare("DELETE FROM `orders` WHERE `id` = :id");
-        $stmt->execute([':id' => $id]);
-        set_flash('success', "Pesanan baru {$order['order_number']} berhasil dihapus.");
         redirect('index.php?page=orders');
     }
 
