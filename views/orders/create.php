@@ -98,7 +98,7 @@
                         <table class="table align-middle mb-0" id="order-items-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width: 190px;">Produk Anyaman Jali</th>
+                                    <th style="min-width: 260px;">Produk Anyaman Jali</th>
                                     <th style="min-width: 105px; width: 105px;">Jumlah</th>
                                     <th style="min-width: 155px; width: 155px;">Harga Satuan</th>
                                     <th style="min-width: 130px;">Subtotal</th>
@@ -110,7 +110,7 @@
                                 <!-- Baris Pertama Default -->
                                 <tr class="order-item-row">
                                     <td>
-                                        <select name="product_id[]" class="form-select product-select" required>
+                                        <select name="product_id[]" class="form-select product-select" style="min-width: 245px;" required>
                                             <option value="">-- Pilih Model Tas --</option>
                                             <?php foreach ($products as $p): ?>
                                                 <option value="<?= $p['id'] ?>" data-price="<?= $p['price'] ?>" data-wage="<?= $p['wage_rate'] ?>">
