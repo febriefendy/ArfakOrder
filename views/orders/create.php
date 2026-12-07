@@ -98,12 +98,12 @@
                         <table class="table align-middle mb-0" id="order-items-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width: 200px;">Produk Anyaman Jali</th>
-                                    <th style="width: 90px;">Jumlah</th>
-                                    <th style="width: 140px;">Harga Satuan</th>
-                                    <th style="width: 140px;">Subtotal</th>
+                                    <th style="min-width: 190px;">Produk Anyaman Jali</th>
+                                    <th style="min-width: 105px; width: 105px;">Jumlah</th>
+                                    <th style="min-width: 155px; width: 155px;">Harga Satuan</th>
+                                    <th style="min-width: 130px;">Subtotal</th>
                                     <th style="min-width: 180px;">Pengrajin & Catatan Motif</th>
-                                    <th style="width: 50px;"></th>
+                                    <th style="width: 48px;"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -120,16 +120,16 @@
                                         </select>
                                     </td>
                                     <td>
-                                        <input type="number" name="quantity[]" class="form-control qty-input text-center" value="1" min="1" required>
+                                        <input type="number" name="quantity[]" class="form-control qty-input text-center fw-semibold px-2" style="min-width: 85px;" value="1" min="1" required>
                                     </td>
                                     <td>
-                                        <div class="input-group">
-                                            <span class="input-group-text bg-light p-1" style="font-size: 0.75rem;">Rp</span>
-                                            <input type="number" name="unit_price[]" class="form-control price-input text-end" value="0" min="0" required>
+                                        <div class="input-group flex-nowrap">
+                                            <span class="input-group-text bg-light px-2" style="font-size: 0.78rem;">Rp</span>
+                                            <input type="number" name="unit_price[]" class="form-control price-input text-end fw-semibold px-2" style="min-width: 95px;" value="0" min="0" required>
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="fw-bold text-success subtotal-display">Rp 0</div>
+                                        <div class="fw-bold text-success subtotal-display text-nowrap">Rp 0</div>
                                         <input type="hidden" class="subtotal-input" value="0">
                                     </td>
                                     <td>
