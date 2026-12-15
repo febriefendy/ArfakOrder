@@ -222,7 +222,7 @@ class OrderController {
                 ]);
                 $itemId = (int)$this->db->lastInsertId();
 
-                $totalJobWage = $item['quantity'] * $item['wage_rate'];
+                $totalJobWage = 0; // Upah awal 0 karena belum ada produk yang selesai dikerjakan
                 $jobStatus = $item['assigned_worker_id'] ? 'Dikonfirmasi' : 'Menunggu';
 
                 $jobStmt->execute([

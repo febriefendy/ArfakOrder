@@ -52,16 +52,19 @@ class ReportController {
         $salesStmt->execute([':s' => $startDate, ':e' => $endDate]);
         $salesSummary = $salesStmt->fetch();
 
-        // 2. Production & Wage Summary
+        // 2. Production & Wage Summary (konsisten dengan Upah Borongan: hanya pekerjaan aktif yang ditugaskan, hitung selesai * tarif)
         $wageStmt = $this->db->prepare("
             SELECT 
                 COUNT(pj.id) as total_jobs,
                 COALESCE(SUM(pj.quantity_target), 0) as total_target_qty,
                 COALESCE(SUM(pj.quantity_completed), 0) as total_done_qty,
-                COALESCE(SUM(pj.total_wage), 0) as total_wages
+                COALESCE(SUM(pj.quantity_completed * pj.wage_per_unit), 0) as total_wages
             FROM `production_jobs` pj
             JOIN `orders` o ON pj.order_id = o.id
             WHERE o.order_date BETWEEN :s AND :e
+              AND pj.worker_id IS NOT NULL
+              AND pj.production_status != 'Dibatalkan'
+              AND o.order_status != 'Dibatalkan'
         ");
         $wageStmt->execute([':s' => $startDate, ':e' => $endDate]);
         $wageSummary = $wageStmt->fetch();
@@ -85,11 +88,13 @@ class ReportController {
             SELECT w.name, w.code, w.skill_specialty,
                    COUNT(pj.id) as jobs_count,
                    COALESCE(SUM(pj.quantity_completed), 0) as pcs_completed,
-                   COALESCE(SUM(pj.total_wage), 0) as total_earned
+                   COALESCE(SUM(pj.quantity_completed * pj.wage_per_unit), 0) as total_earned
             FROM `workers` w
             JOIN `production_jobs` pj ON w.id = pj.worker_id
             JOIN `orders` o ON pj.order_id = o.id
             WHERE o.order_date BETWEEN :s AND :e
+              AND pj.production_status != 'Dibatalkan'
+              AND o.order_status != 'Dibatalkan'
             GROUP BY w.id
             ORDER BY pcs_completed DESC
         ");

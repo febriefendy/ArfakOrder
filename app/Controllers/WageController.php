@@ -27,7 +27,7 @@ class WageController {
         }
 
         $params = [];
-        $whereSql = "WHERE pj.worker_id IS NOT NULL";
+        $whereSql = "WHERE pj.worker_id IS NOT NULL AND pj.production_status != 'Dibatalkan' AND o.order_status != 'Dibatalkan'";
 
         if ($selectedWorker > 0) {
             $whereSql .= " AND pj.worker_id = :wid";
@@ -39,14 +39,15 @@ class WageController {
             $params[':st'] = $paymentStatus;
         }
 
-        // Summary calculations
+        // Summary calculations: total upah = jumlah selesai * tarif borongan
         $summarySql = "
             SELECT 
-                COALESCE(SUM(pj.total_wage), 0) as grand_total_wage,
-                COALESCE(SUM(CASE WHEN pj.wage_payment_status = 'Sudah Dibayar' THEN pj.total_wage ELSE 0 END), 0) as total_paid_wage,
-                COALESCE(SUM(CASE WHEN pj.wage_payment_status = 'Belum Dibayar' THEN pj.total_wage ELSE 0 END), 0) as total_unpaid_wage,
+                COALESCE(SUM(pj.quantity_completed * pj.wage_per_unit), 0) as grand_total_wage,
+                COALESCE(SUM(CASE WHEN pj.wage_payment_status = 'Sudah Dibayar' THEN (pj.quantity_completed * pj.wage_per_unit) ELSE 0 END), 0) as total_paid_wage,
+                COALESCE(SUM(CASE WHEN pj.wage_payment_status = 'Belum Dibayar' THEN (pj.quantity_completed * pj.wage_per_unit) ELSE 0 END), 0) as total_unpaid_wage,
                 COALESCE(SUM(pj.quantity_completed), 0) as total_items_completed
             FROM `production_jobs` pj
+            JOIN `orders` o ON pj.order_id = o.id
             {$whereSql}
         ";
         $summaryStmt = $this->db->prepare($summarySql);
@@ -56,6 +57,7 @@ class WageController {
         // Fetch piece-rate wage records
         $sql = "
             SELECT pj.*, 
+                   (pj.quantity_completed * pj.wage_per_unit) as total_wage,
                    o.order_number, o.order_date,
                    c.name as customer_name,
                    p.name as product_name, p.code as product_code, p.size as product_size,
@@ -103,7 +105,7 @@ class WageController {
         $status = trim($_GET['status'] ?? '');
 
         $params = [];
-        $whereSql = "WHERE pj.worker_id IS NOT NULL";
+        $whereSql = "WHERE pj.worker_id IS NOT NULL AND pj.production_status != 'Dibatalkan' AND o.order_status != 'Dibatalkan'";
 
         if ($workerId > 0) {
             $whereSql .= " AND pj.worker_id = :wid";
@@ -123,6 +125,7 @@ class WageController {
 
         $sql = "
             SELECT pj.*, 
+                   (pj.quantity_completed * pj.wage_per_unit) as total_wage,
                    o.order_number, o.order_date,
                    p.name as product_name, p.size as product_size,
                    w.name as worker_name, w.code as worker_code, w.address as worker_address
