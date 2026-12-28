@@ -7,7 +7,7 @@ $role = $user['role'] ?? 'pengrajin';
 <aside id="sidebar">
     <a href="index.php?page=dashboard" class="sidebar-brand">
         <div class="brand-icon bg-white rounded-circle p-1" style="width: 42px; height: 42px; flex-shrink: 0;">
-            <img src="public/assets/img/logo-arfak-craft.svg" alt="Logo UMKM Arfak Craft" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+            <img src="public/assets/img/logo-arfak-craft.png" alt="Logo UMKM Arfak Craft" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
         </div>
         <div class="brand-text">
             <h4>ArfakOrder</h4>

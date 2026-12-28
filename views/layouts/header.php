@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle) . ' - ' . APP_NAME : APP_NAME . ' | UMKM Arfak Craft Klampar' ?></title>
     <!-- Favicon / Icon -->
-    <link rel="icon" type="image/svg+xml" href="public/assets/img/logo-arfak-craft.svg">
+    <link rel="icon" type="image/png" href="public/assets/img/logo-arfak-craft.png">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
