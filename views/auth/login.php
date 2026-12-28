@@ -7,6 +7,7 @@ $flash = get_flash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - <?= APP_NAME ?> | UMKM Arfak Craft Klampar</title>
+    <link rel="icon" type="image/svg+xml" href="public/assets/img/logo-arfak-craft.svg">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +24,8 @@ $flash = get_flash();
 <div class="login-card">
     <!-- Header Card -->
     <div class="p-4 text-center text-white" style="background: linear-gradient(135deg, var(--arfak-dark) 0%, var(--arfak-primary) 100%);">
-        <div class="d-inline-flex align-items-center justify-content-center bg-white text-success rounded-4 p-3 mb-3 shadow-sm" style="width: 60px; height: 60px;">
-            <i class="bi bi-bag-check-fill fs-2" style="color: var(--arfak-primary);"></i>
+        <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle p-1 mb-3 shadow-sm" style="width: 84px; height: 84px;">
+            <img src="public/assets/img/logo-arfak-craft.svg" alt="Logo UMKM Arfak Craft" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
         </div>
         <h3 class="fw-bold mb-1 tracking-tight">ArfakOrder</h3>
         <p class="mb-0 text-white-50" style="font-size: 0.85rem;">Sistem Manajemen Pesanan & Monitoring Produksi</p>

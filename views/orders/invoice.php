@@ -9,6 +9,7 @@ $remaining = max(0, $totalAmount - $paidAmount);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nota_<?= htmlspecialchars($order['order_number']) ?>_ArfakCraft</title>
+    <link rel="icon" type="image/svg+xml" href="public/assets/img/logo-arfak-craft.svg">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 -->
@@ -78,12 +79,15 @@ $remaining = max(0, $totalAmount - $paidAmount);
     <div class="invoice-card">
         <!-- HEADER KOP SURAT -->
         <div class="invoice-header d-flex justify-content-between align-items-center">
-            <div>
-                <h3 class="fw-extrabold mb-0" style="color: #1b4332; letter-spacing: -0.5px;">ARFAK CRAFT</h3>
-                <div class="text-muted" style="font-size: 0.85rem;">Sentra Kerajinan Tas Anyaman Tali Jali Berkualitas</div>
-                <div style="font-size: 0.78rem;" class="text-muted mt-1">
-                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>Dusun Temor Leke, Desa Klampar, Kec. Proppo, Kab. Pamekasan - Madura<br>
-                    <i class="bi bi-whatsapp text-success me-1"></i>WhatsApp: 0852-3190-0111 &bull; Email: arfakcraft@gmail.com
+            <div class="d-flex align-items-center gap-3">
+                <img src="public/assets/img/logo-arfak-craft.svg" alt="Logo UMKM Arfak Craft" style="width: 66px; height: 66px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+                <div>
+                    <h3 class="fw-extrabold mb-0" style="color: #1b4332; letter-spacing: -0.5px;">ARFAK CRAFT</h3>
+                    <div class="text-muted" style="font-size: 0.85rem;">Sentra Kerajinan Tas Anyaman Tali Jali Berkualitas</div>
+                    <div style="font-size: 0.78rem;" class="text-muted mt-1">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i>Dusun Temor Leke, Desa Klampar, Kec. Proppo, Kab. Pamekasan - Madura<br>
+                        <i class="bi bi-whatsapp text-success me-1"></i>WhatsApp: 0852-3190-0111 &bull; Email: arfakcraft@gmail.com
+                    </div>
                 </div>
             </div>
             <div class="text-end">

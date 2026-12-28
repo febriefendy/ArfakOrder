@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo UMKM Arfak Craft">
+  <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#14452F" stroke-width="4"/>
+  <circle cx="60" cy="60" r="50" fill="#F0FDF4"/>
+  <!-- Pegangan tas (handle selang) -->
+  <path d="M43 47 C43 29, 77 29, 77 47" fill="none" stroke="#14452F" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Badan tas anyaman tali jali -->
+  <rect x="30" y="47" width="60" height="47" rx="8" fill="#14452F"/>
+  <!-- Pola anyaman tali jali (diagonal & belah ketupat) -->
+  <g stroke="#D8F3DC" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+    <line x1="36" y1="53" x2="84" y2="53"/>
+    <line x1="36" y1="63" x2="84" y2="63"/>
+    <line x1="36" y1="73" x2="84" y2="73"/>
+    <line x1="36" y1="83" x2="84" y2="83"/>
+    <line x1="42" y1="50" x2="42" y2="90"/>
+    <line x1="54" y1="50" x2="54" y2="90"/>
+    <line x1="66" y1="50" x2="66" y2="90"/>
+    <line x1="78" y1="50" x2="78" y2="90"/>
+  </g>
+  <!-- Aksen kancing mutiara/kayu -->
+  <circle cx="60" cy="58" r="4" fill="#FFFFFF" stroke="#52B788" stroke-width="1.8"/>
+</svg>
